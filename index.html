@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbe8cf">
+<meta name="description" content="Червената краставичка. Онлайн манга в девет страници по приказката на Лъчезар Томов.">
+<title>Червената краставичка · Лъчезар Томов</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Ccircle cx='21' cy='21' r='19' fill='%23c72718'/%3E%3Cpath d='M4 35L10 10 16 19 24 11 25 22 37 28 26 33 12 39Z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Ink;src:url(fonts/oswald.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Print;src:url(fonts/inter.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Narrator;src:url(fonts/merriweather.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Sign;src:url(fonts/caveat.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#1d1916;--red:#b82315;--paper:#ffeace;--sheet:#fff5e3;--h:clamp(62px,8.5dvh,82px);--side:clamp(1.25rem,4.4vw,6rem);--foot:calc(58px + env(safe-area-inset-bottom))}
+body{margin:0;color:var(--ink);background:var(--paper);font:700 1rem/1.44 Print,Arial,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{color:inherit;cursor:pointer;background:transparent;border:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;padding:0;gap:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #9a5d19;outline-offset:3px}
+button:hover,a:hover{color:var(--red)}
+button:disabled{opacity:.42;cursor:default}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--paperTexture);background-size:335% auto;background-position:left center;opacity:.76}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#head,.readerTools,nav,.group,.brand,.credit,.go{display:flex;align-items:center}
+#head{position:relative;z-index:3;justify-content:space-between;height:var(--h);padding-inline:var(--side);background:#fff7e6bf;border-bottom:1.6px solid currentColor}
+.brand{gap:.65rem;line-height:1}
+.brand svg{height:clamp(38px,5.6dvh,54px);width:auto;aspect-ratio:1}
+.brand strong{font:700 clamp(21px,2.95dvh,31px)/1 Ink,sans-serif;transform:skewX(-7deg);letter-spacing:-.03em}
+.brand span{margin:.25rem 0 0 .11rem;color:var(--red);font:700 .77rem/1 Print,sans-serif;letter-spacing:.145em}
+nav{gap:clamp(17px,2.45vw,48px)}
+.bar{width:1px;height:24px;background:#1d191665}
+.tool{min-height:44px;min-width:42px}
+.tool.named{font-size:.94rem;gap:.55rem}
+#cover{position:relative;height:calc(100dvh - var(--h));overflow:hidden;isolation:isolate;display:flex;align-items:center}
+.art{position:absolute;inset:0 0 0 9%;z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0,#000 17%)}
+#jacket{display:block;width:100%;height:100%;object-fit:fill;object-position:78% 50%}
+.plate{position:relative;width:min(38.4vw,73vh);margin-left:5.2%;margin-top:-1.6vh;display:flex;align-items:center;flex-direction:column}
+.credit{width:100%;justify-content:center;gap:1em;font-size:clamp(.89rem,1.3vw,1.44rem);letter-spacing:.225em;transform:rotate(-3deg) translateX(-3%);text-indent:.23em;white-space:nowrap}
+.credit i{height:.16em;width:12%;background:var(--ink);clip-path:polygon(0 60%,100% 0,95% 100%)}
+.credit i+i{transform:rotate(180deg)}
+h1{font-size:unset;margin:3.1vh 0 3.2vh;width:104%;transform:rotate(-1.3deg);line-height:0}
+.word{width:100%;height:auto;overflow:visible}
+.go{flex-direction:column;gap:13px;width:100%;position:relative}
+#start,.jumpStart{position:relative;isolation:isolate;padding:1.03em 2em 1.12em;color:#fff4e0;font:700 clamp(1.1rem,1.48vw,1.46rem)/1.1 Print,sans-serif;gap:.68em;transition:transform .18s ease-out}
+#start:before,.jumpStart:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:rotate(-1.25deg);clip-path:polygon(1% 8%,18% 5%,2% 2%,89% 2%,100% 0,98% 8%,100% 10%,98% 23%,99% 61%,98% 71%,99% 74%,98% 92%,100% 95%,69% 97%,88% 100%,32% 97%,0 100%,2% 92%,1% 85%,2% 73%,1% 58%,2% 45%,1% 36%,2% 22%,0 20%)}
+#start .ic{width:1.32em;height:1.32em}
+#start:hover,.jumpStart:hover{transform:translateY(-3px) rotate(-1deg)}
+#start:hover:before,.jumpStart:hover:before{background:var(--red)}
+#reset{font-size:1rem;text-decoration:underline;text-underline-offset:.25em;padding:8px;position:absolute;top:111%}
+@media(min-aspect-ratio:2/1){.plate{margin-left:9%}.art{left:16%}#jacket{object-fit:cover;object-position:75% 41%}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){
+.art{left:11%;mask-image:linear-gradient(90deg,transparent 0%,black 24%)}
+.plate{width:38%;margin-left:4.7%}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){
+.art{left:12%}#jacket{width:117%;object-fit:fill;position:absolute;left:-9%}
+}
+#reader{height:calc(100dvh - var(--h));background:#221f1c;outline:none}
+#view{height:calc(100% - var(--foot));overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:22px;outline:none;scrollbar-color:#918471 #201e1c;scrollbar-width:thin;padding-block:12px}
+.folio{position:relative;aspect-ratio:2/3;width:min(calc(100vw - 20px),calc((100dvh - var(--h) - var(--foot) - 24px) * .66666667));background:#fae3c9;flex:none;box-shadow:0 4px 18px #08050199;isolation:isolate;user-select:none;-webkit-user-select:none;overflow:hidden;margin:auto;cursor:zoom-in}
+.folio>img,.folio>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.folio>svg{overflow:hidden;pointer-events:none}
+.folio>img{pointer-events:none}
+#view.long{padding-block:20px}
+#view.long .folio{width:min(calc(100vw - 20px),790px)}
+#view.zoom{align-items:flex-start}
+#view.zoom .folio{width:max(1060px,75vw);cursor:zoom-out}
+.readerTools{height:var(--foot);justify-content:space-between;position:relative;padding-inline:var(--side);padding-bottom:env(safe-area-inset-bottom);background:var(--sheet);border-top:1px solid #181716}
+.switch{position:absolute;left:50%;transform:translateX(-50%);gap:10px;justify-content:center}
+#counter{min-width:62px;padding:8px 3px;font-size:1.05rem;font-variant-numeric:tabular-nums}
+#counter b{color:var(--red)}
+#counter small{font-size:.9em}
+.group:not(.switch){gap:9px}
+.tool[aria-pressed=true]{color:var(--red);background:#eadcc5;border-radius:4px}
+dialog{background:var(--sheet);color:var(--ink);border:2px solid #1d1716;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;width:min(92vw,600px);padding:0 1.6rem 1.8rem;box-shadow:6px 6px 0 #120d0ca3}
+dialog::backdrop{background:#16120dcc}
+dialog.large{width:min(94vw,880px)}
+#dialogHead{display:flex;align-items:center;justify-content:space-between;height:4.5rem;position:sticky;top:0;background:var(--sheet);z-index:3;border-bottom:1px solid #1d191650;margin-bottom:1.35rem}
+#dialogHead h2{margin:0;font:700 1.65rem/1.15 Ink,sans-serif}
+#dialogBody{font:400 1.04rem/1.55 system-ui,sans-serif}
+#dialogBody p{margin:0 0 .96rem}
+#dialogBody a{color:var(--red);font-weight:700;text-decoration-thickness:1px;text-underline-offset:.2em}
+#dialogBody .intro{font:700 1.2rem/1.35 Narrator,serif}
+#dialogBody .rule{padding-top:1em;border-top:1px solid #25211a33}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem .85rem}
+.thumb{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.5rem;text-align:left;font:700 .9rem/1.25 Print,sans-serif}
+.thumb img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:76% 50%;display:block;border:1px solid currentColor}
+.thumb[aria-current=true] img,.thumb:hover img{outline:3px solid var(--red);outline-offset:1px}
+.thumb[aria-current=true]{color:var(--red)}
+.thumb em{position:absolute;top:0;left:0;background:var(--ink);padding:.12rem .45rem;font:700 1rem/1.5 Ink,sans-serif;color:var(--sheet)}
+#dialogBody .line{padding-left:1rem;border-left:3px solid #b4261a;font:700 1.13rem/1.43 Print,sans-serif}
+#dialogBody .panel{font:700 1.04rem/1.46 Narrator,serif}
+#dialogBody .noise{font:700 1.38rem/1.2 Ink,sans-serif;color:#b22714}
+#dialogBody .muted{color:#5d5148}
+#dialogBody .endButtons{display:flex;align-items:baseline;gap:1.6em;flex-wrap:wrap}
+.endButtons .jumpStart{font-size:1rem;padding:1em 1.5em}
+.endButtons button{font-weight:700}
+@media(max-width:760px){
+ :root{--side:16px;--h:60px;--foot:calc(55px + env(safe-area-inset-bottom))}
+ .brand span{display:none}.brand{gap:.42rem}.brand svg{height:35px}
+ nav{gap:6px}.tool.named span{display:none}.bar{display:none}
+ .ic{height:21px;width:21px}.group:not(.switch){gap:0}.switch{gap:0}
+ .tool{min-width:41px}.thumb{font-size:.85rem}
+ .thumbs{grid-template-columns:repeat(3,1fr);gap:.9rem}
+ dialog{padding-inline:1rem}
+ #view,#view.long{padding-block:0;gap:14px}
+ .folio,#view.long .folio{width:100%}
+ #view.zoom .folio{width:182vw}
+}
+@media(max-aspect-ratio:1/1){
+ #cover{flex-direction:column;align-items:stretch;overflow:auto;justify-content:flex-start}
+ .art{position:relative;inset:auto;flex:none;height:clamp(300px,54%,78vw);mask-image:linear-gradient(black 88%,transparent)}
+ #jacket{height:100%;width:100%;object-fit:cover;object-position:89% 30%}
+ .plate{width:min(87%,56vh);margin:auto;min-height:max-content;padding:20px 0 38px;flex-shrink:0}
+ .credit{font-size:clamp(.81rem,1.85vh,1.07rem);align-items:center;transform:none}
+ h1{width:min(100%,52dvh);margin:1.4vh auto 1.6vh}
+ #start{font-size:clamp(1rem,2.4vh,1.35rem);padding:.86em 1.7em}
+ #reset{position:static;padding:0}.go{gap:9px}
+}
+@media(max-width:500px) and (orientation:portrait){.art{height:clamp(288px,51%,108vw)}#jacket{object-position:89% 0}.plate{padding-block:10px 24px}}
+@media(max-height:520px) and (orientation:landscape){
+ :root{--h:46px;--foot:44px;--side:20px}
+ .brand svg{height:31px}.brand strong{font-size:1.2rem}
+ .credit{font-size:.74rem}.plate{width:35%;margin-top:0}
+ #start{font-size:.94rem;padding:.68em 1.5em}#reset{font-size:.87rem;top:96%}
+ .tool{min-height:40px}.bar{height:17px}
+ #view{padding:0}.folio,#view.long .folio{width:min(89vw,530px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.brand svg{flex-shrink:0}
+#view.singleFit .folio{margin:auto}
+#view.zoom{cursor:zoom-out}
+#view.zoom .folio{max-width:none}
+#view:not(.long):not(.zoom) .folio{touch-action:pan-y pinch-zoom}
+#view:not(.zoom):not(.long){scrollbar-width:none}
+#view.long .folio{margin:0 auto}
+#view.zoom:not(.long) .folio{margin-block:0}
+#view.long.zoom .folio{margin-inline:auto}
+#view.long.zoom{align-items:flex-start}
+#view .folio>img{object-fit:fill;pointer-events:none}
+#view .folio>svg{font-weight:700}
+body.reading #head{background:var(--sheet)}
+body.focus.reading #head{display:none}
+body.focus.reading{--h:0px}
+body.focus.reading .readerTools>button[data-cmd=full]{display:flex}
+.readerTools .focusOnly{display:none}
+#reader:focus-within #view:focus-visible{outline:2px solid #d5ac71;outline-offset:-2px}
+@media(max-width:360px){:root{--side:8px}.group:not(.switch){gap:0}.tool{min-width:36px}#counter{min-width:51px;gap:6px}.switch{left:53%}}
+@media(min-width:761px){#view.zoom .folio{width:max(1024px,calc(100dvh * 1.28),71vw)}}
+@media(max-aspect-ratio:1/1){.art{height:min(53%,71vw);min-height:290px}.plate{padding-block:10px 24px}h1{width:min(100%,52dvh)}}
+@media(max-width:500px) and (orientation:portrait){.art{height:clamp(282px,54%,113vw)}#jacket{object-position:88% 0}}
+@media(max-width:760px){.readerTools>.tool[data-cmd=words]{margin-left:auto}}
+@media(max-height:520px) and (orientation:landscape){#view.long .folio{width:min(90vw,670px)}#view.zoom .folio{width:max(1100px,124vw)}}
+
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:2/1){
+.plate{width:min(36.8vw,72vh);margin-left:4.7%}
+.art{left:11.2%}
+}
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:7/5){
+.art{left:13%;mask-image:linear-gradient(90deg,transparent 0%,black 21%)}
+#jacket{width:111%;left:-6%}
+}
+@media(min-aspect-ratio:2/1){.plate{width:min(34vw,69vh);margin-left:6.7%}.art{left:10%}}
+@media(max-width:500px) and (orientation:portrait){#view .folio{margin-block:auto}}
+
+@media(max-aspect-ratio:1/1){body:before{background-size:406% auto;background-position:left center}.credit{margin-top:5px}}
+@media(max-aspect-ratio:1/1) and (max-height:730px){.art{height:46%;min-height:242px}.plate{padding-block:3px 14px}.go{gap:4px}h1{margin:1vh 0 1.2vh}}</style>
+</head>
+<body>
+<svg style="position:absolute;overflow:hidden" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="openbook" viewBox="0 0 24 24"><path d="M12 6Q6 3.2 2 5v14q4-1.6 10 1.1Q17 17.4 22 19V5q-5-1.8-10 1ZM12 6v14"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 2h18v8H3ZM3 14h18v8H3Z"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><path d="M5 2h14v20H5z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15.5 4 7 12l8.5 8"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m8.5 4 8.5 8-8.5 8"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.8V11h-1.5M11.8 7.3h.25"/></symbol>
+<symbol id="words" viewBox="0 0 24 24"><path d="M3 7c0-2 1-3 3-3h12c2 0 3 1 3 3v8c0 2-1 3-3 3h-6l-6 4v-4h-.3C4 18 3 17 3 15ZM7 9h10M7 13h7"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7m-3.5-3.5v7"/></symbol>
+<symbol id="unzoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7"/></symbol>
+<symbol id="logo" viewBox="0 0 64 64"><circle cx="32.5" cy="31" r="29" fill="#c72a19"/><path fill="#191613" d="M4 54 13 38 7 43 15 27 15 7Q22 12 26 20L30 18 37 8 39 22 42 25 43 30 55 35 62 36 58 42 47 45 39 45 42 48 52 47 45 51 35 53 24 62 25 57 11 62 16 54Z"/><path fill="#fbe8cf" d="m18 14 4 10-3-1ZM31 26l9 3-4 1-4-1ZM29 41q9 3 20 1-11 5-18 2ZM20 33l-6 13 6-5-1 5 9-11-6 3Z"/></symbol>
+</svg>
+<header id="head">
+ <button class="brand" data-cmd="cover" aria-label="Към корицата"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#logo"/></svg><strong>RAYLIGHT</strong><span>МАНГА</span></button>
+ <nav aria-label="Четене">
+ <button class="tool named" data-cmd="grid" title="Страници" aria-label="Страници"><svg class="ic"><use href="#tiles"/></svg><span>Страници</span></button>
+ <button class="tool named" data-cmd="info" title="За мангата" aria-label="За мангата"><svg class="ic"><use href="#info"/></svg><span>За мангата</span></button>
+ <span class="bar"></span>
+ <button class="tool" data-cmd="full" title="Цял екран" aria-label="Цял екран"><svg class="ic"><use href="#fullscreen"/></svg></button>
+ </nav>
+</header>
+<main id="cover">
+ <div class="art"><img id="jacket" alt="Момиче с червена забрадка и листенца в косите се усмихва под муцуната на вълка." fetchpriority="high"></div>
+ <div class="plate">
+ <div class="credit"><i></i>ЛЪЧЕЗАР ТОМОВ<i></i></div>
+ <h1 id="title"><span class="sr">Червената краставичка</span></h1>
+ <div class="go"><button id="start" data-cmd="start"><svg class="ic"><use href="#openbook"/></svg><span>Чети мангата</span></button>
+ <button id="reset" data-cmd="first" hidden>Отначало</button></div>
+ </div>
+</main>
+<main id="reader" hidden tabindex="-1" aria-label="Манга">
+ <div id="view" tabindex="0" role="region" aria-label="Страници на мангата"></div>
+ <section class="readerTools" aria-label="Управление">
+ <div class="group"><button class="tool" id="layout" data-cmd="layout" aria-label="Вертикална лента" title="Вертикална лента"><svg class="ic"><use href="#list"/></svg></button>
+ <button class="tool" data-cmd="zoom" aria-label="Увеличи" title="Увеличи"><svg class="ic"><use href="#zoom"/></svg></button></div>
+ <div class="group switch"><button class="tool" data-cmd="prev" aria-label="Предишна страница" title="Предишна страница"><svg class="ic"><use href="#prev"/></svg></button>
+ <button id="counter" data-cmd="grid" aria-live="polite"></button><button class="tool" data-cmd="next" aria-label="Следваща страница" title="Следваща страница"><svg class="ic"><use href="#next"/></svg></button></div>
+ <button class="tool named" data-cmd="words" aria-label="Текст на страницата" title="Текст на страницата"><svg class="ic"><use href="#words"/></svg><span>Текст</span></button>
+ <button class="tool focusOnly" data-cmd="full" aria-label="Изход от цял екран" title="Изход от цял екран"><svg class="ic"><use href="#shrink"/></svg></button>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="modalName">
+ <div id="dialogHead"><h2 id="modalName"></h2><button class="tool" aria-label="Затвори" data-cmd="close"><svg class="ic"><use href="#cross"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<script>'use strict';
+const pages={"1": {"name": "Обявата", "alt": "Чернокоса жена с плитка гледа към планинското село. Вълк стиска ловджийска шапка. До млякото на прага има вестник. Жената запечатва един косъм в плик.", "lines": [["n", 19, 18, 16, "Червената шапчица пораснала.|Искала си дете."], ["n", 198, 220, 15, "В гората не останал и един мъж.|Дърветата затрили дърварите."], ["n", 15, 309, 16.5, "А ловците…"], ["n", 296, 310, 15.5, "С млякото от града|дошла и една обява."], ["ad", 12, 561, 14.4, "КЛОНИНГИ|по пощата!|Изпратете ни|един косъм.|Доставка след|девет месеца."], ["b", 448, 758, 18, "Дано вземе|моите очи!", 368, 693]]}, "2": {"name": "Мезето", "alt": "Мустакат лаборант вдига чашка, без да забележи, че изпуска кисела краставичка в стъкленицата. В кошницата пред къщата плаче зелено бебе с листенца.", "lines": [["n", 16, 17, 15.5, "Руският лаборант вдигал|трета чашка за здравето|на детето."], ["b", 298, 179, 19, "Наздраве!", 393, 103], ["s", 112, 390, 40, "ПЛЬОК!", -12], ["b", 342, 390, 16.5, "Къде ми е|мезето?!", 425, 377], ["n", 16, 461, 15.5, "Девет месеца по-късно."], ["s", 71, 566, 33, "УААА!", -13], ["b", 431, 730, 17, "Очите са моите…|А листенцата|от кого са?", 370, 612]]}, "3": {"name": "Първият звънец", "alt": "На върха на пръстчето цъфти жълто цветче. Майката държи купа със салата. Седемгодишната Краставичка застава пред дъската. В следващия миг класът я подгонва с вилици.", "lines": [["n", 15, 14, 15, "Нарекла я Червената|краставичка."], ["b", 83, 118, 17, "Мамо, виж!|Пак са пет!", 181, 147], ["n", 250, 211, 14.7, "Отхапеш ѝ пръстче — поникне|ново. И хич не боли."], ["n", 15, 402, 14.7, "Седем години|всеки ден —|прясна салата."], ["n", 14, 490, 14.3, "А после дошъл|първият звънец."], ["b", 377, 331, 15.7, "Извадете|моливите!", 451, 319], ["b", 332, 490, 16, "А може ли|вилица?", 295, 532], ["w", 96, 753, 17.5, "Аз нося сол!", 115, 661], ["s", 475, 767, 29, "ААА!", -12]]}, "4": {"name": "Забрадката", "alt": "Краставичката плаче в прегръдките на майка си. Шапчицата приготвя кошница и връзва собствената си червена забрадка на дъщеря си. Зайците се хвърлят на земята, за да избегнат замаха на кошницата.", "lines": [["b", 94, 72, 17, "Мамо, искаха|да ме изядат!", 226, 126], ["b", 448, 184, 17, "Стига толкова|училище. Баба ти|ще те учи.", 301, 87], ["n", 16, 263, 14.6, "Вино, зехтин, домати,|сирене и нож."], ["n", 14, 436, 14.4, "А краставица — не."], ["b", 347, 426, 15.8, "Не се отбивай!|С непознати вълци|да не говориш!", 369, 355], ["b", 111, 550, 18, "А ако се|представят?", 302, 575], ["s", 234, 781, 25, "ФЮУ!", -15], ["w", 105, 626, 16, "Залегни!", 144, 750]]}, "5": {"name": "Сивият вълк", "alt": "Огромен вълк препречва пътя. Навежда се, подушва листенцата и очите му се разширяват. Във въображението му армия от свирепи броколи го гони презглава.", "lines": [["b", 96, 63, 17, "Здравей, сладка|хапчице!|Накъде си тръг…", 217, 135], ["s", 61, 407, 23, "ШМРЪК", -8], ["w", 348, 509, 15.5, "Краставица?!", 394, 469], ["n", 21, 567, 15.5, "Хукнал, сякаш го гонели|хиляда броколи."], ["w", 381, 730, 21.5, "МРАЗЯ|ЗЕЛЕНЧУЦИ!", 458, 648], ["n", 20, 780, 14.7, "Никой вече не го видял. Дори броколите."]]}, "6": {"name": "Първият урок", "alt": "Момичето почуква на врата сред рози и билки. Баба му се усмихва с необичайно много зъби. На масата има салата. Бабата нарязва доматите.", "lines": [["n", 18, 18, 15.5, "Хубава къща. Хубава градина.|А вълча следа — ни една."], ["s", 471, 80, 25, "ЧУК!", -11], ["b", 105, 455, 16.2, "Ела, бабиното!|Цялата ще те|изпапкам!", 157, 405], ["b", 220, 557, 17, "Бабо, какво|ще учим?", 201, 628], ["b", 481, 554, 17.5, "Дроби.", 407, 626], ["b", 441, 766, 19, "Дай си|ръчичката.", 408, 653]]}, "7": {"name": "Урок по дроби", "alt": "Сатър се спуска над дъската. Бабата дъвче доволно. Между нея и момичето проблясва свит юмрук от светлина. Очилата на бабата политат във въздуха. На масата остава празен стол. Момичето брои пръстите си.", "lines": [["s", 79, 57, 38, "ФРАС!", -14], ["n", 16, 207, 14.6, "С един замах бабата ѝ|отсякла ръката до лакътя…"], ["n", 303, 219, 16, "…и я налапала."], ["n", 15, 292, 15.2, "Но Краставичката още|владеела пръстите си.|Дори от разстояние."], ["w", 256, 487, 19, "Стисни!", 160, 474], ["s", 467, 486, 31, "ХРЪК!", -10], ["n", 16, 551, 14.8, "Ръката стиснала гърлото|на бабата. Отвътре."], ["n", 315, 761, 14.8, "Момичето си залепило|ръката обратно."]]}, "8": {"name": "На прага", "alt": "Под дървото в двора стои пресен кръст. Краставичката чете на свещ. Минават години. На прага на къщичката я чака млад мъж с морков в косата и голям буркан с туршия.", "lines": [["n", 21, 24, 16, "С двете си ръце|погребала баба си."], ["n", 19, 99, 15.2, "Това бил|единственият ѝ|частен урок."], ["n", 14, 455, 14.8, "Останалото научила|от книгите."], ["n", 292, 294, 15.2, "Минали години."], ["s", 477, 471, 24, "ЧУК-ЧУК!", -11], ["b", 146, 743, 17, "И при теб ли|изпуснаха една|краставичка?", 147, 642], ["b", 452, 732, 17, "При мен —|целия буркан|с туршия.", 374, 625]]}, "9": {"name": "Голямото семейство", "alt": "Краставичката и момъкът си разменят влюбени погледи. В градината се смеят девет зеленчукови деца. След години една много доволна тиква говори пред множество микрофони.", "lines": [["n", 13, 229, 14.8, "Влюбили се от пръв поглед."], ["n", 277, 232, 14.6, "Скоро къщата им отесняла."], ["n", 15, 294, 14.4, "Народили се морков, домат, патладжан, корнишон, ряпа, картоф, пъпеш, зелка…"], ["b", 450, 501, 16, "А най-малкото?"], ["n", 23, 574, 19, "Тиква."], ["d", 22, 637, 17, "Тиквата пораснала|и станала премиер."], ["end", 480, 783, 29, "КРАЙ", -6]]}},pictures=["art/cover.webp", "art/1.webp", "art/2.webp", "art/3.webp", "art/4.webp", "art/5.webp", "art/6.webp", "art/7.webp", "art/8.webp", "art/9.webp"];
+const inkGlyph={
+Ч:[75,'M3 9L25 1 22 31Q21 46 34 44L51 39 55 5 77 -2 69 98 46 103 49 58Q18 74 7 52Q1 40 3 9Z'],
+Е:[67,'M8 7L69 -1 64 18 29 23 27 42 57 37 53 56 26 61 24 83 63 77 57 96 1 103Z'],
+Р:[65,'M2 101L10 6Q78 -16 69 24C67 49 45 63 28 66L25 96ZM29 47Q47 41 48 27Q49 18 32 22Z'],
+В:[71,'M1 103L9 6C68 -12 87 5 53 45C91 50 71 97 1 103ZM29 41Q65 13 32 21ZM26 81C59 73 54 51 28 60Z'],
+Н:[77,'M10 6L34 -1 29 41 54 36 57 2 79 0 70 98 47 103 51 57 26 62 22 97 1 103Z'],
+А:[77,'M-3 100L33 3 56 -2 76 101 53 96 49 77 28 80 21 99ZM33 61L47 58 44 29Z'],
+Т:[72,'M0 5L80 -2 74 19 50 21 41 98 19 103 25 24 -5 28Z'],
+К:[77,'M2 101L10 4 33 -1 28 41 58 2 83 -3 44 47 77 104 48 98 26 60 22 96Z'],
+С:[68,'M66 70Q55 98 26 102C-4 108 -1 65 6 40Q20 -3 56 -1Q71 -1 69 19L57 34Q54 11 38 25C24 39 15 98 42 77L61 62Z'],
+И:[77,'M8 3L31 -1 25 58 60 2 78 0 70 98 48 102 53 47 18 99 0 103Z']
+};
+function wordmark(){
+ let seed=8070;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ function row(str,size,y,color,offset){
+ let x=0,out='';
+ for(let i=0;i<str.length;i++){
+ const c=str[i],[w,d]=inkGlyph[c];
+ out+='<path fill-rule="evenodd" transform="translate('+x+' '+Math.round((rand()-.5)*8)+') rotate('+((rand()-.5)*6).toFixed(2)+' 35 50) scale(1 '+(.95+rand()*.1).toFixed(2)+')" d="'+d+'"/>';
+ x+=w+5
+ }
+ return '<g transform="translate('+offset+' '+y+') skewX(-7) scale('+size+')" fill="'+color+'">'+out+'</g>'
+ }
+ let grit='';
+ for(let i=0;i<3900;i++){
+ const x=(rand()*880|0),y=rand()*300|0;
+ const a=.4+rand()*1.8,b=a*(i%13===0?10:1.55);
+ grit+='M'+x+' '+y+'l'+a.toFixed(1)+' 0 -'+(b*.55).toFixed(1)+' '+b.toFixed(1)+'z'
+ }
+ return '<svg viewBox="0 0 900 363" class="word" aria-hidden="true"><defs><filter id="fibres" x="-6%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="3" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter><mask id="inkScuffs"><rect x="-7%" y="-10%" width="114%" height="120%" fill="white"/><path d="'+grit+'"/></mask></defs><g transform="translate(0 60) rotate(-4)" filter="url(#fibres)"><g mask="url(#inkScuffs)">'+row("ЧЕРВЕНАТА",1.17,0,"#c32a1a",34)+row("КРАСТАВИЧКА",.99,130,"#1b1715",18)+'</g><g fill="#c0291b"><path d="M2 279Q276 205 839 270Q510 252 411 268L616 270C395 266 215 279 17 300L54 288L-4 300L30 284Z"/><path d="M167 287Q500 250 787 289Q501 262 167 287Z M4 273Q168 242 237 246L41 275Z"/></g></g></svg>'
+}
+const measure=document.createElement('canvas');measure.lang='bg';const ctx=measure.getContext('2d');
+const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const [black,paper,white,red]=['#191511','#fff9ec','#fffef7','#bd2417'];
+const dims={
+ '1.1':330,'1.3':233,'1.4':129,
+ '2.0':252,'3.0':214,'3.2':289,'3.3':164,'3.4':164,'4.2':216,
+ '4.3':218,'5.5':408,'6.0':290,'7.1':245,'7.3':222,'7.6':263,'7.7':217,
+ '8.3':180,'9.0':245,'9.1':254,'9.2':510
+};
+function letter(row,key){
+ let [t,x,y,f,msg,tx,ty]=row;
+ let box=['n','d','ad'].includes(t),effect=t==='s'||t==='end',ad=t==='ad',loud=t==='w';
+ const family=box&& !ad?'Narrator':'Ink',fallback=family==='Ink'?'sans-serif':'serif';
+ const ls=(box?msg:msg.toLocaleUpperCase('bg-BG')).split('|');
+ const widthOf=s=>{ctx.font='700 '+f+'px '+family+','+fallback;return ctx.measureText(s).width};
+ let ww=ls.map(widthOf),max=Math.max(...ww);
+ const attrs=`font-family="${family},${fallback}" font-weight="700" font-size="${f}"`;
+ const attr=(i,lim)=>ad&&i===0?'':` textLength="${Math.min(ww[i],lim)}" lengthAdjust="spacingAndGlyphs"`;
+ if(box){
+  const inv=t==='d',step=f*(ad?1.27:1.28),w=Math.ceil(Math.min(max+21,dims[key]||526,540-x)),h=Math.ceil(13+step*ls.length+(ad?13:0));
+  const color=inv?paper:black,fill=inv?black:ad?'#ffecc5':paper;
+  const border=ad?`<rect x="4" y="4" width="${w-8}" height="${h-8}" fill="none" stroke="#6b3924" stroke-width="1"/><path d="M8 ${step*2+14}h${w-16}" stroke="${black}" stroke-width="1.5"/>`:'';
+  return `<g transform="translate(${x} ${Math.min(y,815-h)})"><rect x="2.4" y="2.5" width="${w}" height="${h}" fill="${black}"/><rect width="${w}" height="${h}" stroke="${black}" stroke-width="1.85" fill="${fill}"/>${border}`+
+   ls.map((s,i)=>`<text ${attrs} x="${ad?w/2:10}" y="${7+f+i*step+(ad?(i<2?2:11):0)}" text-anchor="${ad?'middle':'start'}" fill="${ad&&i<2?red:color}"${attr(i,w-19)}${ad&&i===0?' style="font-size:20px"':''}>${esc(s)}</text>`).join('')+'</g>';
+ }
+ if(effect){
+  const k=t==='end';
+  const base=`<text text-anchor="middle" ${attrs} y="${f*.36}" fill="${k?black:red}" stroke-linejoin="round" paint-order="stroke"`;
+  return `<g transform="translate(${x} ${y}) rotate(${tx||0}) skewX(-10)">${base} stroke="${white}" stroke-width="7">${esc(ls[0])}</text>${base} stroke="${k?black:'#471407'}" stroke-width="1.3">${esc(ls[0])}</text></g>`;
+ }
+ const step=f*1.16,n=ls.length,rx=Math.max(f*1.84,max*(n===1?.54:n===2?.579:.61)+9),ry=n*step*.58+9;
+ const fx=rx*(loud?1.23:1),fy=ry*(loud?1.25:1);
+ x=clamp(fx+10,x,540-fx);y=clamp(fy+10,y,815-fy);
+ let tail='';
+ if(ty!=null){
+  let dx=tx-x,dy=ty-y,a=Math.atan2(dy/ry,dx/rx),da=.15;
+  if(Math.hypot(dx/rx,dy/ry)>1)tail=`M${rx*.78*Math.cos(a-da)} ${ry*.78*Math.sin(a-da)} L${dx} ${dy} L${rx*.78*Math.cos(a+da)} ${ry*.78*Math.sin(a+da)}Z`;
+ }
+ let outline='';
+ if(loud){
+  let pts=[];
+  for(let i=0;i<42;i++){
+   let a=Math.PI*i/21,r=i%2?1.19+.062*Math.sin(i*37):.965;
+   pts.push((Math.cos(a)*rx*r).toFixed(2)+','+(Math.sin(a)*ry*r).toFixed(2))
+  }
+  outline=`<polygon points="${pts.join(' ')}" />`;
+ }else outline=`<ellipse rx="${rx}" ry="${ry}" />`;
+ return `<g transform="translate(${x} ${y})"><g fill="${white}" stroke="${black}" stroke-width="${loud?2.45:2.08}" stroke-linejoin="round">${tail?`<path d="${tail}"/>`:''}${outline}</g>${tail?`<path d="${tail}" fill="${white}"/>`:''}
+ <g transform="skewX(${loud?-8:-4})" fill="${black}" text-anchor="middle" ${attrs}>${ls.map((s,i)=>`<text x="0" y="${f*.375+(i-(n-1)*.5)*step}">${esc(s)}</text>`).join('')}</g></g>`;
+}
+function lettering(i){
+ const p=pages[i];return `<svg viewBox="0 0 550 825" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${p.lines.map((l,k)=>letter(l,i+'.'+k)).join('')}</svg>`;
+}
+const $=id=>document.getElementById(id);
+const view=$('view'),modal=$('modal'),end=pictures.length-1;
+const source='<a href="https://raylight.blog.bg/zabavlenie/2016/09/22/chervenata-krastavichka.1478168" target="_blank" rel="noopener noreferrer">Оригиналната приказка в blog.bg</a>';
+const readSetting=key=>{try{return localStorage.getItem('ck-manga:'+key)}catch{return null}};
+function save(key,val){try{localStorage.setItem('ck-manga:'+key,val)}catch{}}
+let now=0,resume=Number(readSetting('page'))||1,long=readSetting('layout')==='long',zoomed=false,focusMode=false,painted=false;
+const sheets=[];
+$('title').insertAdjacentHTML('beforeend',wordmark());
+$('jacket').src=pictures[0];
+document.body.style.setProperty('--paperTexture',`url("${pictures[0]}")`);
+function tool(which,name,icon,pressed){
+ const node=document.querySelector('[data-cmd="'+which+'"]');
+ node.title=name;node.setAttribute('aria-label',name);
+ node.querySelector('use').setAttribute('href','#'+icon);
+ if(pressed!==undefined) node.setAttribute('aria-pressed',String(pressed));
+}
+function updateButtons(){
+ tool('layout',long?'Страница по страница':'Вертикална лента',long?'page':'list',long);
+ tool('zoom',zoomed?'Намали':'Увеличи',zoomed?'unzoom':'zoom',zoomed);
+ let full=!!document.fullscreenElement||focusMode;
+ tool('full',full?'Изход от цял екран':'Цял екран',full?'shrink':'fullscreen',full);
+ if(now){
+  $('counter').innerHTML=`<b>${now}</b><small>/</small>${end}`;
+  $('counter').setAttribute('aria-label','Страници. '+now+' от '+end);
+  tool('prev',now===1?'Към корицата':'Предишна страница','prev');
+  tool('next',now===end?'Край':'Следваща страница','next');
+ }else{
+  const fresh=resume<=1||resume>=end;
+  $('start').querySelector('span').textContent=fresh?'Чети мангата':'Продължи · '+resume+' / '+end;
+  $('reset').hidden=fresh;
+ }
+}
+function record(i){
+ now=i;updateButtons();
+ if(i){resume=i;save('page',i)}
+ const u=location.href.split('#')[0]+(i?'#'+i:'');
+ if(location.href!==u)try{history.replaceState(null,'',u)}catch{}
+}
+function initPages(){
+ if(painted)return;
+ for(let i=1;i<=end;i++){
+  const a=document.createElement('article'),p=pages[i],img=new Image();
+  a.id='pg'+i;a.className='folio';a.dataset.page=i;a.setAttribute('aria-label',i+'. '+p.name);
+  img.alt=p.alt;img.width=1024;img.height=1536;img.decoding='async';
+  a.append(img);a.insertAdjacentHTML('beforeend',lettering(i));
+  const copy=document.createElement('div');copy.className='sr';
+  copy.textContent=p.lines.map(t=>t[4].replaceAll('|',' ')).join(' ');
+  a.append(copy);sheets[i]=a;view.appendChild(a);
+ }
+ painted=true;
+}
+function lay(i,position=0){
+ if(!i)return;
+ initPages();
+ view.classList.toggle('long',long);view.classList.toggle('zoom',zoomed);
+ for(let k=1;k<=end;k++){
+  const a=sheets[k],pic=a.firstChild;a.hidden=!long&&k!==i;
+  if((long||Math.abs(k-i)<2)&&!pic.hasAttribute('src')){
+   pic.loading=long&&Math.abs(k-i)>1?'lazy':'eager';
+   pic.src=pictures[k];
+  }
+  if(k===i)pic.loading='eager';
+  if(!long&&Math.abs(k-i)>1&&pic.hasAttribute('src'))pic.removeAttribute('src');
+ }
+ view.scrollLeft=0;view.scrollTop=0;
+ const r=sheets[i].getBoundingClientRect();
+ view.scrollTop=Math.max(0,r.top-view.getBoundingClientRect().top-(long?12:14)+r.height*position);
+ updateButtons();
+}
+function move(i){
+ if(modal.open)modal.close();
+ if(i>end){return dialog('Край',`<p class="intro">Червената краставичка</p><p>По приказката на Лъчезар Томов.</p><p>${source}</p><div class="endButtons"><button class="jumpStart" data-cmd="first">Прочети отново</button><button data-cmd="cover">Към корицата</button></div>`)}
+ if(!Number.isInteger(i)||i<0)i=0;
+ zoomed=false;
+ $('cover').hidden=!!i;$('reader').hidden=!i;
+ document.body.classList.toggle('reading',!!i);
+ if(!i){focusMode=false;document.body.classList.remove('focus');$('cover').scrollTop=0}
+ record(i);
+ if(i)lay(i);
+}
+function zoom(event){
+ if(!now)return;
+ const page=event?Number(event.target.closest('.folio')?.dataset.page):now;
+ if(!page)return;
+ const a=sheets[page],old=a.getBoundingClientRect(),v=view.getBoundingClientRect();
+ const px=event?event.clientX-v.left:v.width/2,py=event?event.clientY-v.top:v.height/2;
+ const rx=(v.left+px-old.left)/old.width,ry=(v.top+py-old.top)/old.height;
+ zoomed=!zoomed;view.classList.toggle('zoom',zoomed);updateButtons();
+ const after=a.getBoundingClientRect();
+ view.scrollLeft+=after.left+after.width*rx-v.left-px;
+ view.scrollTop+=after.top+after.height*ry-v.top-py;
+ if(!zoomed&&!long)lay(page);
+}
+function dialog(title,html,large=false){
+ $('modalName').textContent=title;modal.classList.toggle('large',large);
+ $('dialogBody').innerHTML=html;modal.showModal();modal.scrollTop=0;
+}
+function grid(){
+ dialog('Страници','<div class="thumbs"></div>',true);
+ for(let i=0;i<=end;i++){
+  const b=document.createElement('button');b.className='thumb';b.dataset.goto=i;
+  b.setAttribute('aria-current',i===now?'true':'false');b.innerHTML=`${i?'<em>'+i+'</em>':''}<span>${i?pages[i].name:'Корица'}</span>`;
+  const img=new Image();img.src='thumbs/'+(i||'cover')+'.webp';img.alt='';b.prepend(img);$('dialogBody').firstChild.appendChild(b);
+ }
+ if(now>=5) $('dialogBody').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'});
+}
+function textPage(){
+ const p=pages[now];if(!p)return;
+ dialog(now+'. '+p.name,p.lines.map(([t,x,y,f,msg])=>`<p class="${['b','w'].includes(t)?'line':t==='s'?'noise':'panel'}">${esc(msg.replaceAll('|',' '))}</p>`).join('')+`<p class="muted rule">${esc(p.alt)}</p>`);
+}
+function about(){
+ dialog('За мангата',`<p class="intro">Червената краставичка</p><p>По приказката на <strong>Лъчезар Томов</strong> (raylight) от 22 септември 2016 г.</p><p>Свободна адаптация с нови реплики и рисунки, създадени с помощта на изкуствен интелект. Съдържа черен хумор и сцени на насилие.</p><p>${source}</p><p class="rule">Чети отляво надясно, отгоре надолу. Прелиствай със стрелките или с плъзване настрани. Докосни рисунката, за да я увеличиш.</p><p>От долната лента можеш да превключиш към вертикално четене или да отвориш текста на страницата. Браузърът запомня докъде си стигнал, ако позволява локално съхранение.</p>`);
+}
+async function full(){
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ if(!focusMode&&document.fullscreenEnabled){
+  try{await document.documentElement.requestFullscreen();return}catch{}
+ }
+ if(!now){return dialog('Цял екран','<p>В този браузър режимът за четене без горната лента е достъпен след отваряне на първата страница.</p><button class="jumpStart" data-cmd="focusStart">Започни четене</button>')}
+ focusMode=!focusMode;document.body.classList.toggle('focus',focusMode);lay(now);
+}
+function act(c){
+ switch(c){
+  case 'grid':grid();break;
+  case 'info':about();break;
+  case 'words':textPage();break;
+  case 'full':full();break;
+  case 'focusStart':move(1);full();break;
+  case 'close':modal.close();break;
+  case 'first':move(1);break;
+  case 'cover':move(0);break;
+  case 'start':move(resume>1&&resume<end?resume:1);break;
+  case 'next':move(now+1);break;
+  case 'prev':move(now-1);break;
+  case 'zoom':zoom();break;
+  case 'layout':long=!long;zoomed=false;save('layout',long?'long':'single');lay(now);break;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.goto!=null)move(+b.dataset.goto);
+ else if(b.dataset.cmd)act(b.dataset.cmd);
+});
+modal.addEventListener('close',()=>{if(!modal.open)$('dialogBody').replaceChildren()});
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;
+ const b=modal.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();
+});
+let pointer,skip=0;
+view.addEventListener('pointerdown',e=>{pointer=e.isPrimary?[e.clientX,e.clientY]:null});
+view.addEventListener('pointercancel',()=>pointer=null);
+view.addEventListener('pointerup',e=>{
+ if(pointer&&!zoomed&&!long){
+  const dx=e.clientX-pointer[0],dy=e.clientY-pointer[1];
+  if(Math.abs(dx)>49&&Math.abs(dx)>Math.abs(dy)*1.6){
+   skip=Date.now()+350;act(dx<0?'next':'prev');
+  }
+ }
+ pointer=null;
+});
+view.addEventListener('click',e=>{if(Date.now()>skip&&e.target.closest('.folio'))zoom(e)});
+let scheduled=false;
+view.addEventListener('scroll',()=>{
+ if(!long||!now||scheduled)return;
+ scheduled=true;requestAnimationFrame(()=>{
+  scheduled=false;if(!long||!now)return;
+  const r=view.getBoundingClientRect(),center=(r.top+r.bottom)/2;
+  let min=Infinity,closest=now;
+  for(let i=1;i<=end;i++){
+   const box=sheets[i].getBoundingClientRect(),d=Math.abs((box.bottom+box.top)/2-center);
+   if(d<min){min=d;closest=i}
+  }
+  if(closest!==now)record(closest);
+ });
+},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||modal.open)return;
+ let cmd;
+ switch(e.key){
+  case 'ArrowRight':cmd=now?'next':'start';break;
+  case 'ArrowLeft':if(now)cmd='prev';break;
+  case 'Home':if(now)cmd='first';break;
+  case 'End':if(now){move(end);e.preventDefault()}return;
+  case 'Escape':if(now&&!document.fullscreenElement)cmd=zoomed?'zoom':focusMode?'full':'cover';break;
+  case '+':case '=':if(now&&!zoomed)cmd='zoom';break;
+  case '-':if(zoomed)cmd='zoom';break;
+ }
+ if(cmd){e.preventDefault();act(cmd)}
+});
+document.addEventListener('fullscreenchange',()=>{updateButtons();if(now)lay(now)});
+function initial(){let i=Number(location.hash.slice(1));move(i>=1&&i<=end?i:0)}
+window.addEventListener('hashchange',initial);
+let winW=innerWidth;
+window.addEventListener('resize',()=>{if(winW!==innerWidth&&now&&long)lay(now);winW=innerWidth});
+initial();
+Promise.allSettled(['Narrator','Ink','Print'].map(name=>document.fonts.load('700 18px '+name,'Краставица'))).then(()=>{
+ if(painted)for(let i=1;i<=end;i++)sheets[i].querySelector('svg').outerHTML=lettering(i)
+});</script>
+</body></html>
